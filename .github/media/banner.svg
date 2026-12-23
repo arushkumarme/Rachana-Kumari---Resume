@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-label="Rachana Kumari — Hindi teacher, Mother Teacher, art and craft. A storybook portfolio.">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121A33"/>
+      <stop offset=".6" stop-color="#1F2C52"/>
+      <stop offset="1" stop-color="#2E4270"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#F1D58A" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#F1D58A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pageL" x1="0" x2="1">
+      <stop offset="0" stop-color="#F3E9D2"/><stop offset="1" stop-color="#FFFBF0"/>
+    </linearGradient>
+    <linearGradient id="pageR" x1="0" x2="1">
+      <stop offset="0" stop-color="#FFFBF0"/><stop offset="1" stop-color="#F3E9D2"/>
+    </linearGradient>
+    <style>
+      .star { fill: #FFF6D8; animation: tw 3s ease-in-out infinite; }
+      .s2 { animation-duration: 4.2s; animation-delay: -1.3s; }
+      .s3 { animation-duration: 2.4s; animation-delay: -.7s; }
+      .s4 { animation-duration: 5s; animation-delay: -2.2s; }
+      @keyframes tw { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+      .glow { transform-origin: 1010px 250px; animation: breathe 5s ease-in-out infinite; }
+      @keyframes breathe { 50% { transform: scale(1.12); opacity: .75; } }
+
+      .fly { transform-box: fill-box; transform-origin: center; font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', 'Kohinoor Devanagari', sans-serif; font-weight: 700; opacity: 0; animation: fly 6s ease-out infinite; }
+      @keyframes fly {
+        0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.5); }
+        15% { opacity: 1; }
+        80% { opacity: .9; }
+        100% { opacity: 0; transform: translate(var(--dx), -230px) rotate(var(--r)) scale(1.15); }
+      }
+      .f1 { --dx: -150px; --r: -24deg; animation-delay: 0s; }
+      .f2 { --dx: -40px;  --r: 18deg;  animation-delay: -1s; }
+      .f3 { --dx: 90px;   --r: -12deg; animation-delay: -2s; }
+      .f4 { --dx: 170px;  --r: 26deg;  animation-delay: -3s; }
+      .f5 { --dx: -100px; --r: 30deg;  animation-delay: -4s; }
+      .f6 { --dx: 40px;   --r: -30deg; animation-delay: -5s; }
+
+      .shoot { stroke: #FFF6D8; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 90 900; stroke-dashoffset: 90; animation: shoot 7s linear infinite; }
+      @keyframes shoot { 0% { stroke-dashoffset: 90; opacity: 1; } 12% { stroke-dashoffset: -420; opacity: 0; } 100% { stroke-dashoffset: -420; opacity: 0; } }
+
+      .kite { transform-origin: 120px 130px; animation: kite 5.5s ease-in-out infinite; }
+      @keyframes kite { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) translate(8px, -8px); } }
+
+      .rise { opacity: 0; animation: rise 1.2s cubic-bezier(.2, .8, .2, 1) forwards; }
+      .r1 { animation-delay: .1s; } .r2 { animation-delay: .35s; } .r3 { animation-delay: .6s; } .r4 { animation-delay: .85s; } .r5 { animation-delay: 1.1s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+      .underline { stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1.4s 1.2s ease forwards; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+    </style>
+  </defs>
+
+  <!-- night sky -->
+  <rect width="1280" height="440" fill="url(#sky)"/>
+  <g>
+    <circle class="star" cx="62" cy="48" r="1.6"/><circle class="star s2" cx="180" cy="92" r="1.2"/>
+    <circle class="star s3" cx="300" cy="36" r="1.8"/><circle class="star s4" cx="420" cy="74" r="1.1"/>
+    <circle class="star" cx="530" cy="30" r="1.4"/><circle class="star s3" cx="640" cy="88" r="1.7"/>
+    <circle class="star s2" cx="742" cy="44" r="1.2"/><circle class="star s4" cx="860" cy="26" r="1.6"/>
+    <circle class="star" cx="940" cy="96" r="1.1"/><circle class="star s2" cx="1080" cy="40" r="1.5"/>
+    <circle class="star s3" cx="1190" cy="88" r="1.9"/><circle class="star s4" cx="1240" cy="30" r="1.1"/>
+    <circle class="star s2" cx="96" cy="190" r="1.1"/><circle class="star s3" cx="560" cy="160" r="1.2"/>
+    <circle class="star" cx="700" cy="150" r="1"/><circle class="star s4" cx="1230" cy="200" r="1.3"/>
+    <circle class="star s3" cx="250" cy="150" r="1"/><circle class="star" cx="820" cy="132" r="1.3"/>
+  </g>
+  <path class="shoot" d="M1100 40 L760 180" fill="none"/>
+
+  <!-- crescent moon -->
+  <g transform="translate(1180 92)">
+    <circle r="30" fill="#F6D58E"/>
+    <circle cx="13" cy="-9" r="27" fill="#1A2546"/>
+  </g>
+
+  <!-- kite -->
+  <g class="kite">
+    <path d="M120 150 C 150 230, 110 300, 40 380" fill="none" stroke="#C99A6B" stroke-width="1.2" stroke-dasharray="3 5" opacity=".7"/>
+    <path d="M120 96 L146 132 L120 172 L94 132 Z" fill="#E07A3A"/>
+    <path d="M120 96 L146 132 L120 132 Z" fill="#F2A65A"/>
+    <path d="M120 96 L94 132 L120 132 Z" fill="#F4C95D"/>
+    <path d="M120 96 V172 M94 132 H146" stroke="#8A4A20" stroke-width="1.2" opacity=".6"/>
+  </g>
+
+  <!-- title -->
+  <g font-family="Fraunces, Georgia, 'Times New Roman', serif">
+    <text class="rise r1" x="210" y="118" font-family="Nunito, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="4" fill="#F4C95D">HINDI TEACHER · MOTHER TEACHER · ART &amp; CRAFT</text>
+    <text class="rise r2" x="206" y="206" font-size="84" fill="#FBF6EA">Rachana</text>
+    <text class="rise r3" x="206" y="290" font-size="84" font-style="italic" fill="#E07A3A">Kumari</text>
+    <path class="underline" d="M212 314 C 280 300, 340 324, 420 310 S 540 300, 600 314" fill="none" stroke="#F4C95D" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+    <text class="rise r4" x="210" y="358" font-family="'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif" font-size="24" fill="#F1D58A">हर बच्चा एक कहानी है, जो लिखे जाने का इंतज़ार कर रही है।</text>
+    <text class="rise r5" x="210" y="392" font-family="Nunito, 'Segoe UI', Arial, sans-serif" font-size="16" fill="#C9D3EA">13+ years · 7 schools · B.Ed · P.T.T. 80.5% — a storybook portfolio</text>
+  </g>
+
+  <!-- open book with flying letters -->
+  <circle class="glow" cx="1010" cy="250" r="190" fill="url(#glow)"/>
+  <g font-size="40">
+    <text class="fly f1" x="990" y="250" fill="#E07A3A">अ</text>
+    <text class="fly f2" x="1000" y="250" fill="#F4C95D">क</text>
+    <text class="fly f3" x="1010" y="250" fill="#A9C6A6">ग</text>
+    <text class="fly f4" x="1000" y="250" fill="#E8A0A8">म</text>
+    <text class="fly f5" x="1010" y="250" fill="#BBD3E6">ह</text>
+    <text class="fly f6" x="995" y="250" fill="#F2A65A">र</text>
+  </g>
+  <g transform="translate(1010 300)">
+    <ellipse cx="0" cy="62" rx="170" ry="14" fill="#000" opacity=".25"/>
+    <path d="M-160 -10 C -100 -30 -40 -26 0 -8 C 40 -26 100 -30 160 -10 L160 56 C 100 38 40 40 0 58 C -40 40 -100 38 -160 56 Z" fill="#2F5A43"/>
+    <path d="M0 -14 C -38 -34 -100 -38 -150 -20 L-150 46 C -100 30 -38 34 0 52 Z" fill="url(#pageL)"/>
+    <path d="M0 -14 C 38 -34 100 -38 150 -20 L150 46 C 100 30 38 34 0 52 Z" fill="url(#pageR)"/>
+    <text x="-78" y="32" font-family="'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif" font-size="52" font-weight="700" fill="#E07A3A" text-anchor="middle">क</text>
+    <g stroke="#CDBF9F" stroke-width="2.4" stroke-linecap="round" fill="none">
+      <path d="M22 -10 C 60 -20 100 -22 130 -16"/><path d="M22 6 C 60 -4 100 -6 130 0"/><path d="M22 22 C 60 12 90 10 112 14"/>
+    </g>
+    <path d="M0 -12 V54" stroke="#D2C29F" stroke-width="2"/>
+  </g>
+
+  <!-- torn-paper bottom edge -->
+  <path d="M0 418 C 120 400 220 434 360 420 C 520 404 640 436 800 420 C 960 404 1080 432 1280 414 L1280 440 L0 440 Z" fill="#FBF6EA"/>
+</svg>
