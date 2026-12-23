@@ -103,8 +103,8 @@
 
   /* ---------- ribbons ---------- */
   const PHRASES = [
-    ['नमस्ते', 'dv'], ['Hindi Teacher'], ['मदर टीचर', 'dv'], ['Art &amp; Craft'], ['B.Ed'],
-    ['P.T.T. · 80.5%'], ['कला एवं शिल्प', 'dv'], ['13+ Years'], ['Early Years'], ['हिंदी', 'dv'], ['Patna, Bihar'],
+    ['नमस्ते', 'dv'], ['Hindi Teacher'], ['कक्षा 9–10', 'dv'], ['Art &amp; Craft'], ['B.Ed'],
+    ['P.T.T. · 80.5%'], ['कला एवं शिल्प', 'dv'], ['13+ Years'], ['Board Exam Ready'], ['हिंदी', 'dv'], ['Patna, Bihar'],
   ];
   $$('.ribbon-band .track').forEach((tr, k) => {
     const list = k ? [...PHRASES].reverse() : PHRASES;

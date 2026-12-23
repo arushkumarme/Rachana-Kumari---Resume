@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src=".github/media/banner.svg" alt="Rachana Kumari, Hindi teacher, Mother Teacher, art and craft: a storybook portfolio" width="100%">
+<img src=".github/media/banner.svg" alt="Rachana Kumari, Hindi teacher for Classes IX–X, art and craft: a storybook portfolio" width="100%">
 
 <br>
 
@@ -80,7 +80,7 @@ The whole site switches between **English and हिंदी** with one button.
 </tr>
 <tr>
 <td align="center"><sub><b>Her story</b>: a polaroid and a philosophy</sub></td>
-<td align="center"><sub><b>Strengths</b>: lessons children look forward to</sub></td>
+<td align="center"><sub><b>Strengths</b>: lessons that make Hindi click</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src=".github/media/journey.jpg" alt="Timeline of seven schools starting in 2007"></td>

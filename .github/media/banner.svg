@@ -86,11 +86,11 @@
 
   <!-- title -->
   <g font-family="Fraunces, Georgia, 'Times New Roman', serif">
-    <text class="rise r1" x="210" y="118" font-family="Nunito, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="4" fill="#F4C95D">HINDI TEACHER · MOTHER TEACHER · ART &amp; CRAFT</text>
+    <text class="rise r1" x="210" y="118" font-family="Nunito, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="4" fill="#F4C95D">HINDI TEACHER · CLASSES IX–X · ART &amp; CRAFT</text>
     <text class="rise r2" x="206" y="206" font-size="84" fill="#FBF6EA">Rachana</text>
     <text class="rise r3" x="206" y="290" font-size="84" font-style="italic" fill="#E07A3A">Kumari</text>
     <path class="underline" d="M212 314 C 280 300, 340 324, 420 310 S 540 300, 600 314" fill="none" stroke="#F4C95D" stroke-width="6" stroke-linecap="round" opacity=".85"/>
-    <text class="rise r4" x="210" y="358" font-family="'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif" font-size="24" fill="#F1D58A">हर बच्चा एक कहानी है, जो लिखे जाने का इंतज़ार कर रही है।</text>
+    <text class="rise r4" x="210" y="358" font-family="'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif" font-size="24" fill="#F1D58A">हर विद्यार्थी एक कहानी है, जो लिखे जाने का इंतज़ार कर रही है।</text>
     <text class="rise r5" x="210" y="392" font-family="Nunito, 'Segoe UI', Arial, sans-serif" font-size="16" fill="#C9D3EA">13+ years · 7 schools · B.Ed · P.T.T. 80.5% — a storybook portfolio</text>
   </g>
 
