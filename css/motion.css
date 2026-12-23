@@ -31,7 +31,8 @@ body.menu-open { overflow: hidden; }
   background: radial-gradient(circle, rgba(241, 213, 138, .22), transparent 65%);
   animation: breathe 4s ease-in-out infinite;
 }
-@keyframes breathe { 50% { transform: scale(1.12); opacity: .7; } }
+/* animates `scale` only, so `opacity` stays free to fade out during the dive */
+@keyframes breathe { 50% { scale: 1.12; } }
 .intro-dust { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .dust {
   position: absolute; bottom: -10px; left: var(--x);
@@ -44,7 +45,10 @@ body.menu-open { overflow: hidden; }
   85% { opacity: .5; }
   100% { transform: translate(var(--dx), -105vh); opacity: 0; }
 }
-.book3d { transform-style: preserve-3d; will-change: transform; }
+/* The entrance animation must NOT keep holding `transform` once it ends
+   (fill "both" did): while an animation holds a property, the browser skips
+   transitions on it, so the open slide and the dive snapped instead of moving. */
+.book3d { transform-style: preserve-3d; will-change: transform; animation-fill-mode: backwards; }
 .book-cover, .leaf { will-change: transform; }
 .book-page { transform: translateZ(0); }
 .book-page > div { transition: opacity .9s 1.1s, transform 1.2s cubic-bezier(.2, .8, .2, 1) 1.1s; transform: translateY(10px); }
@@ -69,7 +73,7 @@ body.menu-open { overflow: hidden; }
 /* ---- the dive: into the page, through it, into the portfolio ---- */
 .intro.open.zoom .book3d {
   transform: scale(var(--zoom, 4)) translateX(0%);
-  transition: transform 1.1s cubic-bezier(.75, 0, .2, 1);
+  transition: transform 1.3s cubic-bezier(.7, 0, .2, 1);
 }
 .intro.zoom .book-page > div { opacity: 0; transform: scale(.6); transition: opacity .35s, transform .6s ease-in; }
 .intro-stars, .intro-dust { transition: transform 1.3s cubic-bezier(.6, 0, .3, 1), opacity 1s; will-change: transform; }

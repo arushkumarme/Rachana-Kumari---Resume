@@ -159,7 +159,7 @@
     intro.style.setProperty('--zoom', zoom.toFixed(3));
     intro.classList.add('zoom');
     introBurst(cx, cy);
-    setTimeout(finishIntro, 1050);
+    setTimeout(finishIntro, 1250);
   }
   function openBook() {
     if (!intro || intro.classList.contains('open')) return;
