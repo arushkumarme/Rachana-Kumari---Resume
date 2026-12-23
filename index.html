@@ -454,31 +454,40 @@
     </div>
   </section>
 
-  <!-- ============ MINI LESSON (chalkboard) ============ -->
+  <!-- ============ LESSON — a Class IX–X Hindi period ============ -->
   <section class="lesson" id="lesson">
     <div class="wave-top" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path filter="url(#edge)" d="M-40,58 C160,100 360,22 600,56 C820,90 980,26 1180,52 C1320,72 1400,40 1480,56 L1480,160 L-40,160 Z"/></svg></div>
     <div class="chalk-dust" aria-hidden="true"></div>
     <div class="container">
       <div class="section-head center">
-        <p class="eyebrow chalk reveal" data-hi="एक छोटा पाठ">Try a mini-lesson</p>
-        <h2 class="reveal" style="--d:.08s" data-hi="आओ, एक <em>अक्षर</em> सीखें!">Come, let’s learn <em>a letter!</em></h2>
-        <p class="lede reveal" style="--d:.16s" data-hi="मेरी कक्षा कुछ ऐसी ही है। कार्ड को छूकर पलटें (और शब्द सुनें), फिर ब्लैकबोर्ड पर वह अक्षर बनाएँ।">This is how my classroom feels. Tap a card to flip it (and hear the word), then trace the letter on the chalkboard.</p>
+        <p class="eyebrow chalk reveal" data-hi="कक्षा 9–10 का एक पीरियड">Sit in on a Class IX–X period</p>
+        <h2 class="reveal" style="--d:.08s" data-hi="एक शब्द, <em>तीन अर्थ।</em>">One word, <em>three meanings.</em></h2>
+        <p class="lede reveal" style="--d:.16s" data-hi="मेरी कक्षा 9–10 की हिंदी कुछ ऐसी ही है — ब्लैकबोर्ड पर रहीम का दोहा खोलिए, फिर बोर्ड परीक्षा की तरह अलंकार पहचानिए।">This is how my Class IX–X Hindi feels: unlock a Rahim doha on the board, then spot the alankar like it’s the Board exam.</p>
       </div>
       <div class="lesson-grid">
-        <div class="letters reveal" id="letters"></div>
         <div class="board-wrap reveal" style="--d:.12s">
-          <div class="board" id="board">
-            <canvas id="chalk" aria-label="Chalkboard: trace the Hindi letter"></canvas>
-            <div class="shabash" id="shabash" aria-live="polite"><span class="hi">शाबाश!</span><small data-hi="बहुत बढ़िया!">Well done!</small></div>
-            <span class="board-word" id="boardWord"></span>
+          <div class="board doha-board" id="dohaBoard">
+            <span class="board-tag" data-hi="आज का दोहा · रहीम">Today’s doha · Rahim</span>
+            <div class="doha" id="doha" lang="hi">
+              <p class="dl" style="--n:0"><span class="half"><button class="w key" data-k="rahiman">रहिमन</button> <button class="w paani">पानी</button> <button class="w key" data-k="raakhie">राखिए</button>,</span> <span class="half">बिन <button class="w paani">पानी</button> सब <button class="w key" data-k="soon">सून</button>।</span></p>
+              <p class="dl dl2" style="--n:1"><span class="half"><button class="w paani" id="paaniMain">पानी</button> गए न <button class="w key" data-k="ubrai">ऊबरै</button>,</span> <span class="half"><button class="w key tgt" data-k="moti">मोती</button>, <button class="w key tgt" data-k="manush">मानुष</button>, <button class="w key tgt" data-k="choon">चून</button>॥</span></p>
+            </div>
+            <div class="shlesh-tags" id="shleshTags" aria-live="polite"></div>
+            <svg class="shlesh-arcs" id="shleshArcs" aria-hidden="true"></svg>
+            <div class="gloss" id="gloss" role="status" aria-live="polite"></div>
+            <p class="board-hint hand" id="dohaHint" data-hi="<b>पानी</b> शब्द को छूकर देखिए ✦">Tap the word <b>पानी</b> and watch ✦</p>
           </div>
           <div class="board-ctrl">
-            <button class="round" id="prevL" aria-label="Previous letter">‹</button>
-            <span class="board-hint hand" data-hi="उँगली या माउस से अक्षर बनाएँ">Trace with your finger or mouse</span>
-            <button class="round" id="nextL" aria-label="Next letter">›</button>
-            <button class="btn btn-chalk" id="clearB"><span data-hi="मिटाएँ">Clear</span></button>
+            <button class="btn btn-chalk" id="dohaSpeak" hidden><span data-hi="🔊 सुनिए">🔊 Listen</span></button>
+            <button class="btn btn-chalk" id="dohaMeaning" aria-expanded="false"><span data-hi="भावार्थ">The meaning</span></button>
+            <button class="round" id="dohaReplay" aria-label="Write the doha again">↺</button>
+          </div>
+          <div class="bhavarth" id="bhavarth" hidden>
+            <p data-hi="रहीम कहते हैं कि पानी को बचाकर रखिए, क्योंकि पानी के बिना सब सूना है। पानी चले जाने पर मोती, मनुष्य और चून — तीनों फिर नहीं उबरते।">Rahim says: guard your <span class="hi">पानी</span>, for without it everything is empty. Once it is gone, the pearl, the person and the flour never recover.</p>
+            <p class="bh-key" data-hi="यहाँ एक ही शब्द ‘पानी’ के तीन अर्थ हैं — मोती की <b>चमक</b>, मनुष्य का <b>सम्मान</b> और चून का <b>जल</b>। यही है <b>श्लेष अलंकार</b>।">One word, three meanings: the pearl’s <b>lustre</b>, a person’s <b>honour</b>, the flour’s <b>water</b>. That is <b>श्लेष अलंकार</b> (shlesh, a pun).</p>
           </div>
         </div>
+        <div class="quiz reveal" id="quiz" style="--d:.2s" aria-live="polite"></div>
       </div>
     </div>
   </section>

@@ -51,8 +51,8 @@ A timeline from 2007 to today, traced by a paper plane as you scroll.
 **📚 A shelf full of learning**
 Her qualifications are books. Pick one off the shelf and it opens.
 
-**✍️ A live mini Hindi lesson**
-Flip letter cards to hear the word, then trace the letter on a chalkboard, just like her classroom.
+**✍️ A live Class IX–X Hindi period**
+Rahim's doha writes itself on a chalkboard. Tap any word for its meaning, tap **पानी** to watch one word split into three meanings (श्लेष अलंकार), then take a six-question, Board-exam-style alankar quiz with streaks and a score.
 
 **💌 Get in touch**
 One tap to email, call, or find her on the map.
@@ -91,10 +91,10 @@ The whole site switches between **English and हिंदी** with one button.
 <td align="center"><sub><b>Learning</b>: a shelf of qualifications</sub></td>
 </tr>
 <tr>
-<td colspan="2"><img src=".github/media/mini-lesson.jpg" alt="Mini Hindi lesson with colourful letter cards and a chalkboard"></td>
+<td colspan="2"><img src=".github/media/mini-lesson.jpg" alt="Chalkboard showing Rahim's doha with पानी fanning out to three meanings, next to an alankar quiz card"></td>
 </tr>
 <tr>
-<td colspan="2" align="center"><sub><b>Mini-lesson</b>: flip a card, then trace the letter on the chalkboard</sub></td>
+<td colspan="2" align="center"><sub><b>Mini-lesson</b>: one word, three meanings, then spot the alankar</sub></td>
 </tr>
 </table>
 
@@ -140,7 +140,7 @@ About six seconds from start to finish. **Skip intro ›** jumps straight in, th
 | --- | --- |
 | 🎨 **Watercolour everywhere** | SVG filters give every illustration a painted, paper-grain edge. |
 | 🪁 **Layered hero scene** | The illustration is split into depth layers that drift at different speeds as you move. |
-| ✍️ **Self-writing chalkboard** | The guide letter writes itself the first time the board comes into view. |
+| ✍️ **Self-writing chalkboard** | The doha writes itself in chalk the first time the board comes into view, and पानी draws arcs to its three meanings. |
 | 🌸 **Little surprises** | Falling petals, a marquee of ribbons, a constellation, a shooting star, a signature that signs itself. |
 | 🧈 **Smooth scrolling** | [Lenis](https://github.com/darkroomengineering/lenis) on desktop; native momentum scrolling on phones. |
 | 📳 **Feels like an app** | A full-screen phone menu, gentle haptics on tap, and the browser bar tinted to match each section. |
@@ -175,7 +175,7 @@ Then open **http://localhost:5173**. Add **`?intro`** to the address to replay t
 │   ├── style.css       layout, colours and the watercolour look
 │   └── motion.css      every animation, plus the phone layout
 ├── js/
-│   ├── main.js         intro book, timeline, bookshelf, chalkboard, language switch
+│   ├── main.js         intro book, timeline, bookshelf, doha board + alankar quiz, language switch
 │   └── motion.js       scroll effects, phone menu, smooth scrolling, contact cards
 ├── assets/             her photo and the downloadable résumé
 └── .github/media/      the banner and screenshots in this README

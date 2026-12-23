@@ -238,7 +238,7 @@
     });
     $$('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === l));
     renderBookDetail();
-    updateBoardWord();
+    if (typeof lessonLang === 'function') lessonLang();
     try { localStorage.setItem('rk-lang', l); } catch (e) { /* ignore */ }
     document.dispatchEvent(new CustomEvent('rk:lang', { detail: l }));
     requestAnimationFrame(buildTimeline);
@@ -516,205 +516,296 @@
   renderBookDetail();
 
   /* =========================================================
-     Mini lesson — flip cards + chalkboard tracing
+     Lesson — a Class IX–X Hindi period:
+     a Rahim doha on the chalkboard (शब्दार्थ + श्लेष) and an अलंकार quiz
      ========================================================= */
-  const LESSON = [
-    { l: 'आ', w: 'आम', t: 'aam', e: 'Mango', i: '🥭' },
-    { l: 'इ', w: 'इंजन', t: 'injan', e: 'Engine', i: '🚂' },
-    { l: 'उ', w: 'उल्लू', t: 'ullu', e: 'Owl', i: '🦉' },
-    { l: 'ऊ', w: 'ऊन', t: 'oon', e: 'Wool', i: '🧶' },
-    { l: 'ऐ', w: 'ऐनक', t: 'ainak', e: 'Spectacles', i: '👓' },
-    { l: 'क', w: 'कबूतर', t: 'kabootar', e: 'Pigeon', i: '🕊️' },
-    { l: 'ख', w: 'खरगोश', t: 'khargosh', e: 'Rabbit', i: '🐇' },
-    { l: 'ग', w: 'गाजर', t: 'gaajar', e: 'Carrot', i: '🥕' },
-    { l: 'घ', w: 'घड़ी', t: 'ghadi', e: 'Clock', i: '⏰' },
-    { l: 'च', w: 'चम्मच', t: 'chammach', e: 'Spoon', i: '🥄' },
-    { l: 'छ', w: 'छतरी', t: 'chhatri', e: 'Umbrella', i: '☂️' },
-    { l: 'ज', w: 'जहाज़', t: 'jahaaz', e: 'Ship', i: '🚢' },
-  ];
-  const CARD_COLORS = ['#E07A3A', '#C9677A', '#D9A441', '#4F86A8', '#5E8C6A', '#7A5BA8'];
-  const lettersEl = $('#letters');
-  let current = 5; // start on क
-
   // speech (Hindi voice if the device has one)
   let hiVoice = null;
+  const dohaSpeak = $('#dohaSpeak');
   function findVoice() {
     if (!('speechSynthesis' in window)) return;
     hiVoice = speechSynthesis.getVoices().find((v) => /^hi/i.test(v.lang)) || null;
+    if (dohaSpeak) dohaSpeak.hidden = !hiVoice;
   }
   if ('speechSynthesis' in window) { findVoice(); speechSynthesis.addEventListener?.('voiceschanged', findVoice); }
-  function speak(text) {
+  function speak(text, rate = 0.82) {
     if (!hiVoice) return;
     const u = new SpeechSynthesisUtterance(text);
-    u.voice = hiVoice; u.lang = hiVoice.lang; u.rate = 0.8; u.pitch = 1.1;
+    u.voice = hiVoice; u.lang = hiVoice.lang; u.rate = rate; u.pitch = 1.05;
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }
+  const tr = (o) => (lang === 'hi' ? o.hi : o.en);
+  const buzz = (p) => { if (navigator.vibrate && navigator.userActivation?.hasBeenActive !== false) navigator.vibrate(p); };
 
-  LESSON.forEach((it, i) => {
-    const b = document.createElement('button');
-    b.className = 'lcard';
-    b.style.setProperty('--cc', CARD_COLORS[i % CARD_COLORS.length]);
-    b.setAttribute('aria-label', `${it.l} — ${it.w} (${it.t}, ${it.e})`);
-    b.innerHTML = `<span class="lcard-inner">
-        <span class="lface lfront">${it.l}</span>
-        <span class="lface lback"><span class="emo">${it.i}</span><span class="w">${it.w}</span><span class="tr">${it.t} · ${it.e}</span></span>
-      </span>`;
-    b.addEventListener('click', () => {
-      const flipping = !b.classList.contains('flipped');
-      b.classList.toggle('flipped');
-      if (flipping) speak(`${it.l}... ${it.w}`);
-      if (navigator.vibrate) navigator.vibrate(12);
-      setBoardLetter(i);
+  /* ---------- the doha board ---------- */
+  const GLOSS = {
+    rahiman: { w: 'रहिमन', hi: 'कवि रहीम स्वयं को संबोधित कर रहे हैं', en: 'Rahim, the poet, speaking to himself' },
+    raakhie: { w: 'राखिए', hi: 'बचाकर रखिए', en: 'keep it safe, preserve it' },
+    soon:    { w: 'सून', hi: 'सूना, व्यर्थ', en: 'empty, worthless' },
+    ubrai:   { w: 'ऊबरै', hi: 'उबरना, फिर से मूल्यवान होना', en: 'to recover, to regain worth' },
+    moti:    { w: 'मोती', hi: 'मोती', en: 'a pearl' },
+    manush:  { w: 'मानुष', hi: 'मनुष्य', en: 'a human being' },
+    choon:   { w: 'चून', hi: 'आटा', en: 'flour' },
+  };
+  // पानी, read three ways — one for each word it governs
+  const SHLESH = [
+    { k: 'moti',   of: 'की', hi: 'चमक',   en: 'lustre', i: '✨' },
+    { k: 'manush', of: 'का', hi: 'सम्मान', en: 'honour', i: '🙏' },
+    { k: 'choon',  of: 'का', hi: 'जल',    en: 'water',  i: '💧' },
+  ];
+  const DOHA_TEXT = 'रहिमन पानी राखिए, बिन पानी सब सून। पानी गए न ऊबरै, मोती, मानुष, चून॥';
+
+  const dBoard = $('#dohaBoard');
+  const doha = $('#doha');
+  const gloss = $('#gloss');
+  const arcs = $('#shleshArcs');
+  const tagsEl = $('#shleshTags');
+  const hint = $('#dohaHint');
+  const bhav = $('#bhavarth');
+  const meaningBtn = $('#dohaMeaning');
+  let shleshOn = false, glossTimer = 0, writeTimer = 0, written = false;
+
+  function relRect(el) {
+    // relative to the board's padding box, the same box the arcs' SVG and the note are placed in
+    const b = dBoard.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { x: r.left - b.left - dBoard.clientLeft, y: r.top - b.top - dBoard.clientTop, w: r.width, h: r.height };
+  }
+  function showGloss(btn) {
+    const g = GLOSS[btn.dataset.k];
+    if (!g) return;
+    gloss.innerHTML = `<b lang="hi">${g.w}</b><span>${tr(g)}</span>`;
+    const r = relRect(btn), bw = dBoard.clientWidth;
+    gloss.style.left = Math.max(10, Math.min(bw - 190, r.x + r.w / 2 - 90)) + 'px';
+    gloss.style.top = (r.y - 12) + 'px';
+    gloss.classList.remove('show'); void gloss.offsetWidth; gloss.classList.add('show');
+    $$('.w.key', doha).forEach((w) => w.classList.toggle('on', w === btn));
+    clearTimeout(glossTimer);
+    glossTimer = setTimeout(() => { gloss.classList.remove('show'); btn.classList.remove('on'); }, 3400);
+    buzz(8);
+  }
+  function layoutShlesh() {
+    if (!shleshOn || !tagsEl.children.length) return;
+    const src = relRect($('#paaniMain'));
+    // on narrow screens the doha wraps and पानी is no longer on the last line:
+    // then the arcs fan out from just under the doha, so they never cross the words
+    const last = relRect(doha);
+    const sx = src.x + src.w / 2, sy = Math.max(src.y + src.h * 0.94, last.y + last.h - 4);
+    arcs.setAttribute('viewBox', `0 0 ${dBoard.clientWidth} ${dBoard.clientHeight}`);
+    // offsetLeft/Top ignore the tags' pop-in transform, so the arcs land where the tags end up
+    arcs.innerHTML = [...tagsEl.children].map((tag, i) => {
+      const tx = tagsEl.offsetLeft + tag.offsetLeft + tag.offsetWidth / 2, ty = tagsEl.offsetTop + tag.offsetTop - 6;
+      const bend = Math.max(26, (ty - sy) * 0.55);
+      return `<path pathLength="1" style="--i:${i}" d="M${sx.toFixed(1)} ${sy.toFixed(1)} C ${sx.toFixed(1)} ${(sy + bend).toFixed(1)} ${tx.toFixed(1)} ${(ty - bend).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}"/>`;
+    }).join('');
+  }
+  function renderTags() {
+    tagsEl.innerHTML = SHLESH.map((m, i) =>
+      `<span class="stag" style="--i:${i}"><i>${m.i}</i><b lang="hi">${GLOSS[m.k].w} ${m.of} <em>${m.hi}</em></b>${lang === 'hi' ? '' : `<small><span class="from">${GLOSS[m.k].en.replace(/^an? /, '')} → </span>${m.en}</small>`}</span>`).join('');
+  }
+  function shlesh() {
+    if (!written) {   // tapped while the chalk is still writing: finish the writing at once
+      clearTimeout(writeTimer);
+      dBoard.classList.remove('writing'); dBoard.classList.add('written'); written = true;
+    }
+    if (shleshOn) {   // play it again
+      dBoard.classList.remove('shlesh'); void dBoard.offsetWidth;
+    }
+    shleshOn = true;
+    renderTags();
+    dBoard.classList.add('shlesh');
+    layoutShlesh();
+    hint.classList.add('done');
+    hint.innerHTML = lang === 'hi' ? 'एक शब्द, तीन अर्थ — यही <b>श्लेष अलंकार</b> है!' : 'One word, three meanings: <b>श्लेष अलंकार</b>!';
+    speak('पानी... मोती की चमक... मनुष्य का सम्मान... और चून का जल।', 0.9);
+    buzz([10, 40, 10, 40, 18]);
+  }
+  function writeDoha() {
+    shleshOn = false; written = false;
+    dBoard.classList.remove('shlesh', 'written', 'writing');
+    arcs.innerHTML = ''; tagsEl.innerHTML = '';
+    gloss.classList.remove('show');
+    hint.classList.remove('done');
+    hint.innerHTML = lang === 'hi' ? '<b>पानी</b> शब्द को छूकर देखिए ✦' : 'Tap the word <b>पानी</b> and watch ✦';
+    void dBoard.offsetWidth;
+    clearTimeout(writeTimer);
+    if (reduce) { dBoard.classList.add('written'); written = true; return; }
+    dBoard.classList.add('writing');
+    writeTimer = setTimeout(() => { dBoard.classList.add('written'); written = true; }, 3300);
+  }
+
+  $$('.w.key', doha).forEach((b) => b.addEventListener('click', () => showGloss(b)));
+  $$('.w.paani', doha).forEach((b) => b.addEventListener('click', shlesh));
+  meaningBtn.addEventListener('click', () => {
+    const open = bhav.hidden;
+    bhav.hidden = !open;
+    meaningBtn.setAttribute('aria-expanded', String(open));
+    if (open) { bhav.classList.remove('pop'); void bhav.offsetWidth; bhav.classList.add('pop'); }
+  });
+  $('#dohaReplay').addEventListener('click', writeDoha);
+  dohaSpeak?.addEventListener('click', () => speak(DOHA_TEXT, 0.75));
+  addEventListener('resize', () => requestAnimationFrame(layoutShlesh));
+  if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(layoutShlesh));
+  // the doha writes itself the first time the board comes into view
+  new IntersectionObserver(([e], o) => {
+    if (e.isIntersecting) { if (!shleshOn) writeDoha(); o.disconnect(); }
+  }, { threshold: 0.45 }).observe(dBoard);
+
+  /* ---------- अलंकार पहचानो — Board-exam style quiz ---------- */
+  const AL = {
+    anupras:   { hi: 'अनुप्रास', en: 'Alliteration' },
+    yamak:     { hi: 'यमक', en: 'Same word, new meaning' },
+    shlesh:    { hi: 'श्लेष', en: 'Pun' },
+    upma:      { hi: 'उपमा', en: 'Simile' },
+    roopak:    { hi: 'रूपक', en: 'Metaphor' },
+    atishay:   { hi: 'अतिशयोक्ति', en: 'Hyperbole' },
+    manavikaran: { hi: 'मानवीकरण', en: 'Personification' },
+  };
+  // the [[…]] parts light up when the answer is revealed
+  const QUIZ = [
+    { line: '[[चा]]रु [[चं]]द्र की [[चं]]चल किरणें, खेल रहीं हैं जल-थल में', by: { hi: 'मैथिलीशरण गुप्त', en: 'Maithili Sharan Gupt' },
+      a: 'anupras', opts: ['yamak', 'anupras', 'upma', 'shlesh'],
+      why: { hi: '‘च’ वर्ण की बार-बार आवृत्ति — यही अनुप्रास है।', en: 'The ‘च’ sound repeats again and again: that is anupras.' } },
+    { line: '[[कनक]] [[कनक]] ते सौ गुनी, मादकता अधिकाय', by: { hi: 'बिहारी', en: 'Bihari' },
+      a: 'yamak', opts: ['shlesh', 'upma', 'yamak', 'roopak'],
+      why: { hi: '‘कनक’ दो बार आया और दोनों बार अर्थ अलग — सोना और धतूरा। यह यमक है।', en: '‘कनक’ appears twice with two meanings, gold and the datura plant. Same word, new meaning: yamak.' } },
+    { line: 'पीपर पात [[सरिस]] मन डोला', by: { hi: 'तुलसीदास', en: 'Tulsidas' },
+      a: 'upma', opts: ['roopak', 'upma', 'atishay', 'yamak'],
+      why: { hi: 'मन की तुलना पीपल के पत्ते से, और वाचक शब्द है ‘सरिस’ — इसलिए उपमा।', en: 'The mind is compared to a peepal leaf, with the comparing word ‘सरिस’ (like): upma.' } },
+    { line: '[[चरण-कमल]] बंदौं हरि राई', by: { hi: 'सूरदास', en: 'Surdas' },
+      a: 'roopak', opts: ['upma', 'anupras', 'roopak', 'shlesh'],
+      why: { hi: 'चरणों को ही कमल मान लिया गया, कोई ‘जैसा’ नहीं — यह रूपक है।', en: 'The feet are not like lotuses, they are lotuses. No ‘like’: roopak.' } },
+    { line: 'हनुमान की पूँछ में, [[लगन न पाई आग]]। [[लंका सिगरी जल गई]], गए निसाचर भाग॥', by: { hi: 'पारंपरिक उदाहरण', en: 'A classic textbook example' },
+      a: 'atishay', opts: ['roopak', 'yamak', 'upma', 'atishay'],
+      why: { hi: 'आग लगने से पहले ही पूरी लंका जल गई — बात को बढ़ा-चढ़ाकर कहना अतिशयोक्ति है।', en: 'Lanka burns before the fire even catches. Stretching beyond the possible: atishayokti.' } },
+    { line: 'दिवसावसान का समय, मेघमय आसमान से [[उतर रही है]] वह [[संध्या-सुंदरी]]', by: { hi: 'सूर्यकांत त्रिपाठी ‘निराला’', en: 'Suryakant Tripathi ‘Nirala’' },
+      a: 'manavikaran', opts: ['shlesh', 'manavikaran', 'yamak', 'atishay'],
+      why: { hi: 'संध्या को एक सुंदरी की तरह आसमान से उतरते दिखाया — प्रकृति पर मानव-भाव, यानी मानवीकरण।', en: 'Evening walks down from the sky like a graceful woman. Nature given human form: manavikaran.' } },
+  ];
+  const quiz = $('#quiz');
+  let qi = 0, score = 0, streak = 0, best = 0, answered = false, results = [];
+
+  const lineHTML = (s) => s.replace(/\[\[(.+?)\]\]/g, '<mark>$1</mark>');
+  function quizShell() {
+    quiz.innerHTML = `
+      <div class="q-top">
+        <span class="q-badge"></span>
+        <span class="q-streak" aria-label="streak"></span>
+        <span class="q-score"></span>
+      </div>
+      <div class="q-dots">${QUIZ.map(() => '<i></i>').join('')}</div>
+      <div class="q-stage"></div>`;
+  }
+  function updateTop() {
+    $('.q-badge', quiz).textContent = lang === 'hi' ? 'बोर्ड परीक्षा · 1 अंक' : 'Board exam · 1 mark';
+    $('.q-score', quiz).innerHTML = `<b>${score}</b>/${QUIZ.length}`;
+    const st = $('.q-streak', quiz);
+    st.textContent = streak >= 2 ? `🔥 ${streak}` : '';
+    st.classList.toggle('hot', streak >= 2);
+    $$('.q-dots i', quiz).forEach((d, i) => {
+      d.className = results[i] === true ? 'ok' : results[i] === false ? 'no' : i === qi ? 'now' : '';
     });
-    lettersEl.appendChild(b);
-  });
-
-  // chalkboard
-  const canvas = $('#chalk');
-  const ctx = canvas.getContext('2d');
-  const shabash = $('#shabash');
-  const boardWord = $('#boardWord');
-  let W = 0, H = 0, dpr = 1, drawing = false, last = null, inked = 0, praised = false;
-
-  function sizeBoard() {
-    const r = canvas.getBoundingClientRect();
-    if (!r.width) return;
-    dpr = Math.min(2, devicePixelRatio || 1);
-    W = r.width; H = r.height;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawGuide(false);
   }
-  // p < 1: the letter is being "written" in chalk; p = 1: the dashed tracing guide
-  function paintGuide(p) {
-    ctx.clearRect(0, 0, W, H);
-    const ch = LESSON[current].l;
-    const fs = Math.round(H * 0.62);
-    ctx.save();
-    ctx.font = `${fs}px "Tiro Devanagari Hindi", "Hind", serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = `rgba(244, 241, 230, ${(0.10 * Math.min(1, p * 1.4)).toFixed(3)})`;
-    ctx.fillText(ch, W / 2, H * 0.56);
-    if (p < 1) {
-      const L = fs * 4;
-      ctx.setLineDash([L * p, L]);
-      ctx.lineWidth = 3.4;
-      ctx.strokeStyle = 'rgba(250, 248, 238, 0.9)';
-    } else {
-      ctx.setLineDash([5, 9]);
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = 'rgba(244, 241, 230, 0.45)';
-    }
-    ctx.strokeText(ch, W / 2, H * 0.56);
-    ctx.restore();
+  function renderQ(animate = true) {
+    const q = QUIZ[qi], stage = $('.q-stage', quiz);
+    stage.innerHTML = `
+      <article class="q-card${animate ? ' enter' : ''}">
+        <p class="q-ask">${lang === 'hi' ? `प्रश्न ${qi + 1}. इस पंक्ति में कौन-सा अलंकार है?` : `Q${qi + 1}. Which alankar is in this line?`}</p>
+        <blockquote class="q-line" lang="hi">${lineHTML(q.line)}</blockquote>
+        <p class="q-by">— ${tr(q.by)}</p>
+        <div class="q-opts">${q.opts.map((k) => `<button class="q-opt" data-k="${k}"><b lang="hi">${AL[k].hi}</b>${lang === 'hi' ? '' : `<small>${AL[k].en}</small>`}</button>`).join('')}</div>
+        <div class="q-why" hidden></div>
+        <button class="btn q-next" hidden>${qi < QUIZ.length - 1 ? (lang === 'hi' ? 'अगला प्रश्न →' : 'Next question →') : (lang === 'hi' ? 'परिणाम देखें →' : 'See my result →')}</button>
+      </article>`;
+    answered = results[qi] !== undefined;
+    $$('.q-opt', stage).forEach((b) => b.addEventListener('click', () => answer(b)));
+    $('.q-next', stage).addEventListener('click', next);
+    if (answered) revealQ(null, true);
+    updateTop();
   }
-  let guideRAF = 0, guiding = false;
-  function drawGuide(animate) {
-    cancelAnimationFrame(guideRAF);
-    guiding = false;
-    inked = 0; praised = false;
-    shabash.classList.remove('show');
-    if (!W) return;
-    if (!animate || reduce) { paintGuide(1); return; }
-    guiding = true;
-    const t0 = performance.now(), dur = 1700;
-    const step = (t) => {
-      const k = Math.min(1, (t - t0) / dur);
-      paintGuide(k < 1 ? 1 - Math.pow(1 - k, 2) : 1);
-      if (k < 1) guideRAF = requestAnimationFrame(step);
-      else guiding = false;
-    };
-    guideRAF = requestAnimationFrame(step);
+  function revealQ(picked, silent) {
+    const q = QUIZ[qi], card = $('.q-card', quiz);
+    card.classList.add('done');
+    $$('.q-opt', card).forEach((b) => {
+      b.disabled = true;
+      if (b.dataset.k === q.a) b.classList.add('right');
+    });
+    if (picked && picked.dataset.k !== q.a) picked.classList.add('wrong');
+    const why = $('.q-why', card);
+    const ok = results[qi];
+    why.innerHTML = `<b>${ok ? (lang === 'hi' ? 'सही उत्तर! ✓' : 'Correct! ✓') : (lang === 'hi' ? `उत्तर: ${AL[q.a].hi}` : `Answer: ${AL[q.a].hi}`)}</b> ${tr(q.why)}`;
+    why.hidden = false;
+    $('.q-next', card).hidden = false;
+    if (!silent) card.classList.add(ok ? 'yay' : 'oops');
   }
-  function updateBoardWord() {
-    const it = LESSON[current];
-    boardWord.textContent = `${it.l} — ${it.w} ${it.i}`;
+  function answer(btn) {
+    if (answered) return;
+    answered = true;
+    const ok = btn.dataset.k === QUIZ[qi].a;
+    results[qi] = ok;
+    if (ok) { score++; streak++; best = Math.max(best, streak); burstAt(btn, 18); buzz([12, 30, 12]); }
+    else { streak = 0; buzz(60); }
+    revealQ(btn);
+    updateTop();
   }
-  function setBoardLetter(i, animate = true) {
-    current = (i + LESSON.length) % LESSON.length;
-    $$('.lcard', lettersEl).forEach((c, j) => c.classList.toggle('current', j === current));
-    updateBoardWord();
-    drawGuide(animate);
+  function next() {
+    const card = $('.q-card', quiz);
+    card.classList.add('leave');
+    setTimeout(() => {
+      if (qi < QUIZ.length - 1) { qi++; renderQ(); }
+      else finish();
+    }, reduce ? 0 : 380);
   }
-
-  function pos(e) {
-    const r = canvas.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  function finish(animate = true) {
+    qi = QUIZ.length;
+    const full = score === QUIZ.length;
+    const msg = full ? { hi: 'पूरे अंक! 🎉', en: 'Full marks! 🎉' }
+      : score >= 4 ? { hi: 'बहुत बढ़िया! 👏', en: 'Excellent work! 👏' }
+      : { hi: 'अच्छी कोशिश — फिर से करें! 💪', en: 'Good try. Once more! 💪' };
+    $('.q-stage', quiz).innerHTML = `
+      <article class="q-card q-result${animate ? ' enter' : ''}">
+        <p class="q-ask">${lang === 'hi' ? 'आपका परिणाम' : 'Your result'}</p>
+        <div class="q-big"><b>${score}</b><span>/${QUIZ.length}</span></div>
+        <p class="q-msg">${tr(msg)}</p>
+        <p class="q-sub">${lang === 'hi' ? `सबसे लंबी लय: ${best} 🔥 · मेरी कक्षा में हर अलंकार एक कहानी से याद होता है।` : `Best streak: ${best} 🔥 · In my class, every alankar is remembered through a story.`}</p>
+        <button class="btn q-again">${lang === 'hi' ? '↺ फिर से खेलें' : '↺ Play again'}</button>
+      </article>`;
+    $('.q-again', quiz).addEventListener('click', () => {
+      qi = 0; score = 0; streak = 0; best = 0; results = [];
+      renderQ();
+    });
+    updateTop();
+    $$('.q-dots i', quiz).forEach((d, i) => { d.className = results[i] ? 'ok' : 'no'; });
+    if (animate && score >= 4) { setTimeout(() => burstAt($('.q-big', quiz), 40), 250); buzz([20, 40, 20, 40, 40]); }
+    if (animate && full) speak('शाबाश! पूरे अंक!');
   }
-  function chalkLine(a, b) {
-    ctx.save();
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(250, 248, 238, 0.88)';
-    ctx.lineWidth = Math.max(7, W * 0.024);
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-    // chalky grain
-    const dist = Math.hypot(b.x - a.x, b.y - a.y);
-    ctx.fillStyle = 'rgba(23, 50, 42, 0.55)';
-    for (let k = 0; k < dist / 2; k++) {
-      const t = Math.random();
-      ctx.fillRect(a.x + (b.x - a.x) * t + rand(-4, 4), a.y + (b.y - a.y) * t + rand(-4, 4), 1.4, 1.4);
-    }
-    ctx.restore();
-    inked += dist;
-    if (!praised && inked > W * 2.6) {
-      praised = true;
-      shabash.classList.add('show');
-      speak('शाबाश!');
-      if (navigator.vibrate) navigator.vibrate([20, 40, 30]);
-      burst();
-      setTimeout(() => shabash.classList.remove('show'), 2200);
-    }
-  }
-  canvas.addEventListener('pointerdown', (e) => {
-    if (guiding) drawGuide(false);
-    drawing = true; last = pos(e);
-    canvas.setPointerCapture(e.pointerId);
-    chalkLine(last, { x: last.x + 0.1, y: last.y + 0.1 });
-  });
-  canvas.addEventListener('pointermove', (e) => {
-    if (!drawing) return;
-    const p = pos(e);
-    chalkLine(last, p);
-    last = p;
-  });
-  const stop = () => { drawing = false; last = null; };
-  canvas.addEventListener('pointerup', stop);
-  canvas.addEventListener('pointercancel', stop);
-  canvas.addEventListener('pointerleave', stop);
-
-  $('#clearB').addEventListener('click', () => drawGuide(false));
-  $('#prevL').addEventListener('click', () => setBoardLetter(current - 1));
-  $('#nextL').addEventListener('click', () => setBoardLetter(current + 1));
-
-  function burst() {
+  function burstAt(el, n) {
     if (reduce) return;
-    const r = canvas.getBoundingClientRect();
-    for (let i = 0; i < 26; i++) {
+    const r = el.getBoundingClientRect();
+    for (let i = 0; i < n; i++) {
       const s = document.createElement('span');
       s.className = 'spark';
       s.style.left = r.left + r.width / 2 + 'px';
       s.style.top = r.top + r.height / 2 + 'px';
-      s.style.setProperty('--c', pick(['#F2D27A', '#F4C95D', '#E8A0A8', '#FBF6EA']));
-      s.style.setProperty('--dx', rand(-r.width / 2, r.width / 2).toFixed(0) + 'px');
-      s.style.width = s.style.height = rand(10, 20).toFixed(0) + 'px';
+      s.style.setProperty('--c', pick(['#F2D27A', '#F4C95D', '#E8A0A8', '#FBF6EA', '#A9C6A6']));
+      s.style.setProperty('--dx', rand(-160, 160).toFixed(0) + 'px');
+      s.style.width = s.style.height = rand(8, 16).toFixed(0) + 'px';
       s.style.animationDuration = rand(0.8, 1.4).toFixed(2) + 's';
-      s.style.transform = `translateY(${rand(-140, 40).toFixed(0)}px)`;
+      s.style.transform = `translateY(${rand(-120, 30).toFixed(0)}px)`;
       body.appendChild(s);
       s.addEventListener('animationend', () => s.remove());
     }
   }
+  quizShell();
+  renderQ(false);
 
-  if ('ResizeObserver' in window) new ResizeObserver(sizeBoard).observe(canvas);
-  else addEventListener('resize', sizeBoard);
-  if (document.fonts) document.fonts.load('100px "Tiro Devanagari Hindi"', 'क').then(sizeBoard).catch(sizeBoard);
-  setBoardLetter(current, false);
-  // the first time the chalkboard scrolls into view, the letter writes itself
-  new IntersectionObserver(([e], o) => {
-    if (e.isIntersecting) { drawGuide(true); o.disconnect(); }
-  }, { threshold: 0.5 }).observe(canvas);
+  // re-draw the lesson's generated text when the language changes
+  function lessonLang() {
+    if (shleshOn) { renderTags(); layoutShlesh(); hint.innerHTML = lang === 'hi' ? 'एक शब्द, तीन अर्थ — यही <b>श्लेष अलंकार</b> है!' : 'One word, three meanings: <b>श्लेष अलंकार</b>!'; }
+    else hint.innerHTML = lang === 'hi' ? '<b>पानी</b> शब्द को छूकर देखिए ✦' : 'Tap the word <b>पानी</b> and watch ✦';
+    gloss.classList.remove('show');
+    if (qi >= QUIZ.length) finish(false); else renderQ(false);
+  }
 
   /* =========================================================
      Sparkle trail (desktop only)

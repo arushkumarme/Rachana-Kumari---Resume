@@ -46,7 +46,6 @@
 
   /* ---------- stagger indices ---------- */
   $$('.book').forEach((b, i) => b.style.setProperty('--bi', i));
-  $$('.lcard').forEach((c, i) => c.style.setProperty('--li', i));
   $$('.toolkit .chip').forEach((c, i) => c.style.setProperty('--ki', i));
   $$('.ccard').forEach((c, i) => c.style.setProperty('--rr', [-5, 3, -3][i % 3] + 'deg'));
 
