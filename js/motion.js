@@ -138,31 +138,35 @@
   /* ---------- hero: tap / click the book → letters burst out ---------- */
   const heroArt = $('.hero-art');
   const fl = $('#floatLetters');
-  const hint = $('.art-hint');
   const LET = 'अआइईउऊकखगघचछजटडतदनपबमयरलवसह';
-  heroArt.addEventListener('pointerdown', (e) => {
-    if (reduce) return;
-    const r = heroArt.getBoundingClientRect();
-    const ox = ((e.clientX - r.left) / r.width) * 100;
-    const oy = ((e.clientY - r.top) / r.height) * 100;
-    for (let i = 0; i < 12; i++) {
+  function heroBurst(ox, oy, n, spread) {
+    for (let i = 0; i < n; i++) {
       const s = document.createElement('span');
       s.className = 'fl burst';
       s.textContent = pick([...LET]);
       s.style.left = ox + '%';
       s.style.top = oy + '%';
-      const a = rand(0, Math.PI * 2), d = rand(80, 200);
+      const a = rand(0, Math.PI * 2), d = rand(80, spread);
       s.style.setProperty('--c', pick(COLORS));
-      s.style.setProperty('--s', rand(22, 42).toFixed(0) + 'px');
+      s.style.setProperty('--s', rand(22, 44).toFixed(0) + 'px');
       s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(0) + 'px');
       s.style.setProperty('--dy', (Math.sin(a) * d - 70).toFixed(0) + 'px');
       s.style.setProperty('--dr', rand(-90, 90).toFixed(0) + 'deg');
-      s.style.setProperty('--t', rand(1.3, 2).toFixed(2) + 's');
+      s.style.setProperty('--t', rand(1.3, 2.1).toFixed(2) + 's');
       fl.appendChild(s);
       s.addEventListener('animationend', () => s.remove());
     }
-    hint && hint.classList.add('gone');
+  }
+  heroArt.addEventListener('pointerdown', (e) => {
+    if (reduce) return;
+    const r = heroArt.getBoundingClientRect();
+    heroBurst(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100, 12, 200);
     if (navigator.vibrate) navigator.vibrate(10);
+  });
+  // arriving from the intro book: the open book in the picture erupts with letters
+  document.addEventListener('rk:landed', () => {
+    if (reduce) return;
+    heroBurst(50, 66, isPhone() ? 14 : 20, isPhone() ? 190 : 260);
   });
 
   /* ---------- scroll parallax (+ phone tilt on Android) ---------- */

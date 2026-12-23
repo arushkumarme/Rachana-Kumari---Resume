@@ -108,17 +108,64 @@
     body.classList.add('ready');
     requestAnimationFrame(buildTimeline);
   }
+  let autoOpen = 0;
   function finishIntro() {
     if (!intro || intro.classList.contains('done')) return;
+    clearTimeout(autoOpen);
+    const dived = intro.classList.contains('zoom');
     intro.classList.add('done');
     try { sessionStorage.setItem('rk-intro', '1'); } catch (e) { /* ignore */ }
+    if (dived) body.classList.add('from-book');
     startSite();
+    if (dived) setTimeout(() => document.dispatchEvent(new CustomEvent('rk:landed')), 380);
     setTimeout(() => intro.remove(), 1100);
+  }
+
+  // a burst of Hindi letters and confetti flying out of the page, towards you
+  function introBurst(x, y) {
+    const box = document.createElement('div');
+    box.className = 'intro-burst';
+    box.setAttribute('aria-hidden', 'true');
+    const n = innerWidth < 760 ? 24 : 38;
+    const chars = [...'अआइईउकखगघचजटतदनपमरलवसह'];
+    const reach = Math.max(innerWidth, innerHeight) * 0.75;
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span');
+      const letter = i % 3 !== 2;
+      s.className = letter ? 'ib' : 'ib bit';
+      if (letter) s.textContent = pick(chars);
+      const a = rand(0, Math.PI * 2), d = rand(reach * 0.45, reach);
+      s.style.left = x + 'px';
+      s.style.top = y + 'px';
+      s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(0) + 'px');
+      s.style.setProperty('--dy', (Math.sin(a) * d).toFixed(0) + 'px');
+      s.style.setProperty('--r', rand(-260, 260).toFixed(0) + 'deg');
+      s.style.setProperty('--s', (letter ? rand(26, 58) : rand(8, 16)).toFixed(0) + 'px');
+      s.style.setProperty('--c', pick(PALETTE));
+      s.style.setProperty('--dl', rand(0, 0.22).toFixed(2) + 's');
+      box.appendChild(s);
+    }
+    intro.appendChild(box);
+  }
+
+  // the camera dives into the right-hand page until it fills the screen
+  function diveIn() {
+    if (!intro || intro.classList.contains('zoom') || intro.classList.contains('done')) return;
+    const b = $('.book3d', intro);
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const cx = b.offsetLeft + w / 2, cy = b.offsetTop + h / 2;
+    const vw = intro.clientWidth, vh = intro.clientHeight;
+    const zoom = Math.max((2 * Math.max(cx, vw - cx)) / w, (2 * Math.max(cy, vh - cy)) / h) * 1.14;
+    intro.style.setProperty('--zoom', zoom.toFixed(3));
+    intro.classList.add('zoom');
+    introBurst(cx, cy);
+    setTimeout(finishIntro, 1050);
   }
   function openBook() {
     if (!intro || intro.classList.contains('open')) return;
+    clearTimeout(autoOpen);
     intro.classList.add('open');
-    setTimeout(finishIntro, 3000);
+    setTimeout(diveIn, 2600);
   }
   let seen = false;
   try { seen = sessionStorage.getItem('rk-intro') === '1'; } catch (e) { /* ignore */ }
@@ -132,10 +179,11 @@
     sprinkleStars($('.intro-stars'), 90);
     $('#bookCover').addEventListener('click', openBook);
     $('#introSkip').addEventListener('click', finishIntro);
-    const autoOpen = setTimeout(openBook, 3800);
+    // no tap needed: the book opens by itself once it has settled in
+    autoOpen = setTimeout(openBook, 1500);
     addEventListener('keydown', (e) => {
       if (!intro.isConnected) return;
-      if (e.key === 'Escape') { clearTimeout(autoOpen); finishIntro(); }
+      if (e.key === 'Escape') finishIntro();
     });
     $('#bookCover').focus({ preventScroll: true });
   }

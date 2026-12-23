@@ -168,8 +168,6 @@ html[lang="hi"] .eyebrow { letter-spacing: .06em; font-size: .95rem; }
 .cover-title { font-family: var(--serif); font-size: clamp(2.3rem, 9vw, 3.1rem); line-height: .98; color: #F5DD9B; text-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
 .cover-hi { font-family: var(--deva); font-size: 1.25rem; opacity: .9; }
 .cover-bottom { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; opacity: .85; margin-top: 8px; }
-.intro-hint { font-family: var(--hand); font-size: 1.6rem; color: #F1D58A; animation: bob 1.8s ease-in-out infinite; transition: opacity .4s; position: relative; }
-.intro.open .intro-hint { opacity: 0; }
 @keyframes bob { 50% { transform: translateY(-6px); } }
 .intro-skip {
   position: absolute; right: 24px; bottom: 22px;
