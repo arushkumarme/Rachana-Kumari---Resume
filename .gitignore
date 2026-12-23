@@ -1,0 +1,10 @@
+# working files — not part of the website
+docs/
+.claude/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
