@@ -1,0 +1,6 @@
+# Only the website itself goes to Vercel
+docs/
+.claude/
+.github/
+README.md
+*.log
